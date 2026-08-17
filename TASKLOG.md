@@ -13,8 +13,8 @@
 - **What was done — inference:** The changing raw EXR SHA-256 values are due to
   container-level data rather than render nondeterminism; decoded image arrays
   and all non-checksum manifest metadata were identical.
-- **Artifacts:** Source and documentation are in this repository and intended
-  to be committed/pushed. Validation runs are deliberate ignored scratch at
+- **Artifacts:** Source and documentation are committed and pushed on `main`.
+  Validation runs are deliberate ignored scratch at
   `outputs/milestone1-validation-a/` and
   `outputs/milestone1-validation-b/`.
 - **State:** Done for the minimal object-on-surface recipe. Unverified beyond
