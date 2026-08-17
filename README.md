@@ -32,3 +32,28 @@ large folders of attractive pictures.
 Bootstrap phase. The first milestone is a small deterministic dataset with
 automated validation and a complete dataset card.
 
+## Minimal Blender Run
+
+The first recipe targets Cycles EXR output with a VFX-style AOV contract that
+can be used for back-to-beauty reconstruction checks.
+
+```bash
+blender -b --python scripts/render_recipe.py -- \
+  --recipe recipes/minimal_object_surface.json \
+  --out outputs/minimal-object-surface
+
+python3 scripts/validate_manifest.py outputs/minimal-object-surface/manifest.json
+
+blender -b --python scripts/validate_back_to_beauty.py -- \
+  outputs/minimal-object-surface/manifest.json
+```
+
+To verify deterministic decoded pixels across two independently rendered runs:
+
+```bash
+blender -b --python scripts/verify_rerender.py -- \
+  outputs/run-a/manifest.json outputs/run-b/manifest.json
+```
+
+See [docs/blender-back-to-beauty.md](docs/blender-back-to-beauty.md) for the
+current AOV contract and reconstruction caveats.
